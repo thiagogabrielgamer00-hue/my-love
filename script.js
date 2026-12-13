@@ -29,10 +29,10 @@ window.CARTAS.forEach(c => {
 });
 
 const tema = dark => { document.body.classList.toggle('dark', dark); $('#theme').textContent = dark ? '☀️' : '🌙'; };
-try { tema(localStorage.getItem('tema') === 'dark'); } catch {}
+try { tema(localStorage.getItem('tema2') !== 'light'); } catch { tema(true); }
 $('#theme').onclick = () => {
   const d = !document.body.classList.contains('dark'); tema(d);
-  try { localStorage.setItem('tema', d ? 'dark' : 'light'); } catch {}
+  try { localStorage.setItem('tema2', d ? 'dark' : 'light'); } catch {}
 };
 
 const nomes = ['Sol e Lua', 'Botas Verde de Neon', 'Gato Cerveja'];
