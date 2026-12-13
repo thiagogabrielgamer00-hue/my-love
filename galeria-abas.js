@@ -53,8 +53,7 @@
           const target = document.getElementById('modal-image');
           target.src = path;
           target.alt = media.alt;
-          modal.classList.add('active');
-          document.body.style.overflow = 'hidden';
+          modal.showModal();
         });
       } else {
         media.controls = true;

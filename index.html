@@ -1,378 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
-<head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Eu Te Amo ❤️</title>
-
-    <link rel="stylesheet" href="style.css?v=20261028-3">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-    <link rel="icon" type="image/png" href="favicon.png">
-    <!-- Estilo das abas embutido para aparecer mesmo com CSS antigo em cache -->
-    <style>
-
-/* ABAS INTEGRADAS: tema claro e escuro */
-.gallery-section .gallery-tabs {
-  display: flex; align-items: center; justify-content: center;
-  gap: 8px; width: fit-content; max-width: 100%; margin: 38px auto 18px;
-  padding: 8px; border-radius: 25px;
-  background: #fae8ef; border: 1px solid #f3d3df;
-  box-shadow: 0 12px 35px rgba(158, 61, 96, .09);
-}
-.gallery-section .gallery-tab {
-  appearance: none; -webkit-appearance: none;
-  display: inline-flex; align-items: center; justify-content: center;
-  gap: 10px; min-width: 176px; min-height: 57px;
-  padding: 14px 25px; border: 1px solid transparent; border-radius: 19px;
-  background: transparent; color: #98415e;
-  font: 600 16px 'Poppins', sans-serif; line-height: 1.2;
-  letter-spacing: .1px; cursor: pointer;
-  box-shadow: none; transition: color .22s, background .22s, box-shadow .22s, transform .22s;
-}
-.gallery-section .gallery-tab:hover:not(.active) { background: #fff6f9; transform: translateY(-1px); }
-.gallery-section .gallery-tab.active, .gallery-section .gallery-tab[aria-selected="true"] {
-  color: #fff; background: linear-gradient(135deg,#ba3d66,#d75b80);
-  border-color: transparent; box-shadow: 0 7px 20px rgba(170, 46, 92, .25);
-  transform: none;
-}
-.gallery-section .gallery-tab:focus-visible { outline: 3px solid #ed9cb6; outline-offset: 3px; }
-.gallery-section .gallery-tab .tab-symbol { font-size: 21px; line-height: 1; }
-.gallery-section .gallery-tab .tab-name { white-space: nowrap; }
-body.dark .gallery-section .gallery-tabs {
-  background: #291c24; border-color: #4e303d;
-  box-shadow: 0 12px 35px rgba(0,0,0,.19);
-}
-body.dark .gallery-section .gallery-tab { color: #ebadc2; background: transparent; border-color: transparent; }
-body.dark .gallery-section .gallery-tab:hover:not(.active) { background: #38252f; }
-body.dark .gallery-section .gallery-tab.active, body.dark .gallery-section .gallery-tab[aria-selected="true"] {
-  color: white; background: linear-gradient(135deg,#af365e,#cf5279);
-  box-shadow: 0 7px 20px rgba(0,0,0,.27);
-}
-@media (max-width: 490px) {
-  .gallery-section .gallery-tabs { width: 100%; padding: 6px; gap: 5px; border-radius: 21px; }
-  .gallery-section .gallery-tab { flex: 1; min-width: 0; min-height: 52px; padding: 11px 10px; border-radius: 16px; font-size: 14px; }
-  .gallery-section .gallery-tab .tab-symbol { font-size: 19px; }
-}
-
-    </style>
-</head>
-
-<body>
-
-    <!-- CORAÇÕES -->
-
-    <div class="hearts-container"></div>
-
-
-    <!-- BOTÃO TEMA -->
-
-    <button id="theme-toggle" class="theme-toggle" title="Mudar tema">
-        🌙
-    </button>
-
-
-    <!-- PLAYER DE MÚSICA -->
-
-    <div class="music-player">
-
-        <div class="music-top">
-
-            <div class="music-disc" id="music-disc">
-                🎵
-            </div>
-
-            <div class="music-info">
-
-                <span class="music-label">
-                    TOCANDO AGORA
-                </span>
-
-                <strong id="music-title">
-                    Música 1
-                </strong>
-
-            </div>
-
-            <button
-                id="music-close"
-                class="music-close"
-                title="Fechar"
-            >
-                ×
-            </button>
-
-        </div>
-
-
-        <div class="music-progress">
-
-            <span id="current-time">
-                0:00
-            </span>
-
-            <input
-                type="range"
-                id="progress"
-                min="0"
-                max="100"
-                value="0"
-            >
-
-            <span id="duration">
-                0:00
-            </span>
-
-        </div>
-
-
-        <div class="music-controls">
-
-            <button id="prev-song" title="Anterior">
-                ⏮
-            </button>
-
-            <button
-                id="play-pause"
-                class="play-button"
-                title="Reproduzir"
-            >
-                ▶
-            </button>
-
-            <button id="next-song" title="Próxima">
-                ⏭
-            </button>
-
-            <div class="volume-container">
-
-                <span>
-                    🔊
-                </span>
-
-                <input
-                    type="range"
-                    id="volume"
-                    min="0"
-                    max="1"
-                    step="0.01"
-                    value="0.7"
-                >
-
-            </div>
-
-        </div>
-
-
-        <div class="music-list">
-
-            <button
-                class="song-option active"
-                data-song="0"
-            >
-                <span>01</span>
-
-                <div>
-                    <strong>sol e lua</strong>
-                    <small>Música 1</small>
-                </div>
-
-                <span class="song-icon">
-                    ♪
-                </span>
-            </button>
-
-
-            <button
-                class="song-option"
-                data-song="1"
-            >
-                <span>02</span>
-
-                <div>
-                    <strong>botas verde de neon</strong>
-                    <small>Música 2</small>
-                </div>
-
-                <span class="song-icon">
-                    ♪
-                </span>
-            </button>
-
-
-            <button
-                class="song-option"
-                data-song="2"
-            >
-                <span>03</span>
-
-                <div>
-                    <strong>Gato Cerveja</strong>
-                    <small>Música 3</small>
-                </div>
-
-                <span class="song-icon">
-                    ♪
-                </span>
-            </button>
-
-        </div>
-
-    </div>
-
-
-    <!-- BOTÃO PARA REABRIR O PLAYER -->
-
-    <button
-        id="music-open"
-        class="music-open"
-        title="Abrir músicas"
-    >
-        🎵
-    </button>
-
-
-    <!-- INÍCIO -->
-
-    <header class="hero">
-
-        <div class="hero-content">
-
-            <div class="heart-icon">
-                ❤️
-            </div>
-
-            <p class="small-title">
-                Nossa história
-            </p>
-
-            <h1>
-                Nós dois
-            </h1>
-
-            <p class="hero-text">
-                Um lugar para guardar nossas
-                lembranças, fotos e momentos especiais.
-            </p>
-
-            <a
-                href="#contador"
-                class="hero-button"
-            >
-                Ver nossa história ↓
-            </a>
-
-        </div>
-
-    </header>
-
-
-    <!-- CONTADOR -->
-
-    <section
-        id="contador"
-        class="section counter-section"
-    >
-
-        <p class="section-subtitle">
-            DESDE O NOSSO PRIMEIRO MOMENTO
-        </p>
-
-        <h2>
-            Juntos há...
-        </h2>
-
-        <div class="counter">
-
-            <div class="counter-box">
-                <span id="years">0</span>
-                <small>anos</small>
-            </div>
-
-            <div class="counter-box">
-                <span id="months">0</span>
-                <small>meses</small>
-            </div>
-
-            <div class="counter-box">
-                <span id="days">0</span>
-                <small>dias</small>
-            </div>
-
-            <div class="counter-box">
-                <span id="hours">0</span>
-                <small>horas</small>
-            </div>
-
-            <div class="counter-box">
-                <span id="minutes">0</span>
-                <small>minutos</small>
-            </div>
-
-            <div class="counter-box">
-                <span id="seconds">0</span>
-                <small>segundos</small>
-            </div>
-
-        </div>
-
-
-        <div class="date-card">
-
-            <span>
-                ❤️
-            </span>
-
-            <div>
-
-                <strong>
-                    Nos conhecemos em
-                </strong>
-
-                <p id="meeting-date">
-                    --
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- FRASE -->
-
-    <section class="quote-section">
-
-        <div class="quote-content">
-
-            <span class="quote-heart">
-                ♥
-            </span>
-
-            <p>
-                Algumas histórias começam por acaso,
-                mas algumas pessoas fazem a gente
-                querer que elas durem para sempre.
-            </p>
-
-            <span class="quote-line"></span>
-
-        </div>
-
-    </section>
-
-
-    <!-- GALERIA COM ABAS NA PRÓPRIA PÁGINA -->
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nós dois ❤️</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4"></head><body>
+<div class="hearts" aria-hidden="true"></div>
+<nav><a href="#contador">Nós</a><a href="#cartas">Cartas</a><a href="#lembrancas">Fotos</a><a href="#historia">História</a><button id="theme" aria-label="Alternar sol e lua">🌙</button></nav>
+<header class="hero"><div><h1>Nós dois</h1><p>Um lugar para guardar nossas lembranças, fotos e tudo o que eu quero te dizer.</p><a class="btn" href="#cartas">Abrir minhas cartas 💌</a></div>
+<figure><img src="fotos/foto11.jpg" alt="Nós dois juntos"><figcaption>minha princesa</figcaption></figure></header>
+<section id="contador"><h2>Juntos há</h2><div class="counter"><div><b id="years">0</b><small>anos</small></div><div><b id="months">0</b><small>meses</small></div><div><b id="days">0</b><small>dias</small></div><div><b id="hours">0</b><small>horas</small></div><div><b id="minutes">0</b><small>min</small></div><div><b id="seconds">0</b><small>seg</small></div></div><p>desde 12 de abril de 2026, quando nos conhecemos</p></section>
+<section id="motivos"><h2>Por que eu te amo</h2><p class="reason hand" aria-live="polite">Não cabe em palavras, mas eu tento.</p><button class="btn" id="reason-btn">Me conta um motivo</button><p id="next-date"></p></section>
+<section id="cartas"><h2>Cartas de amor</h2><p>Toque no envelope que combina com o seu momento.</p><div id="letters"></div></section>
+<!-- GALERIA COM ABAS NA PRÓPRIA PÁGINA -->
     <section class="section gallery-section" id="lembrancas">
         <p class="section-subtitle">NOSSAS LEMBRANÇAS</p>
         <h2>Fotos &amp; Vídeos ❤️</h2>
@@ -397,7 +37,7 @@ body.dark .gallery-section .gallery-tab.active, body.dark .gallery-section .gall
 
     <!-- LINHA DO TEMPO -->
 
-    <section class="section timeline-section">
+    <section id="historia" class="section timeline-section">
 
         <p class="section-subtitle">
             NOSSA HISTÓRIA
@@ -449,7 +89,7 @@ body.dark .gallery-section .gallery-tab.active, body.dark .gallery-section .gall
                     </span>
 
                     <h3>
-                        Quanto tudo começou
+                        Quando tudo começou
                     </h3>
 
                     <p>
@@ -573,52 +213,12 @@ body.dark .gallery-section .gallery-tab.active, body.dark .gallery-section .gall
     </section>
 
 
-    <!-- RODAPÉ -->
-
-    <footer>
-
-        <div class="footer-heart">
-            ❤️
-        </div>
-
-        <p>
-            Feito com amor para nós dois.
-        </p>
-
-        <small>
-            Eu Te Amo minha Princesa
-        </small>
-
-    </footer>
-
-
-    <!-- MODAL DA FOTO -->
-
-    <div
-        id="image-modal"
-        class="image-modal"
-    >
-
-        <button
-            id="close-modal"
-            class="close-modal"
-        >
-            ×
-        </button>
-
-        <img
-            id="modal-image"
-            src=""
-            alt="Foto ampliada"
-        >
-
-    </div>
-
-
-    <script src="script.js"></script>
-    <script src="galeria-config.js"></script>
-    <script src="galeria-abas.js"></script>
-
-</body>
-
-</html>
+    
+<footer><p>Feito com amor para nós dois.</p><p class="hand">Eu te amo, minha princesa ❤️</p></footer>
+<dialog id="intro"><h3>Ei, minha princesa</h3><p>Fiz uma coisa para você.</p><button class="btn" id="enter">Abrir com música 💌</button></dialog>
+<dialog id="letter"><article><h3></h3><div></div><p class="sign">Com todo o meu amor,<br>seu amor ❤️</p></article><form method="dialog"><button class="btn">Guardar a carta</button></form></dialog>
+<dialog id="image-modal"><img id="modal-image" alt=""><form method="dialog"><button class="btn">Fechar</button></form></dialog>
+<div id="player"><div id="panel" hidden><button type="button" class="song" data-song="0">Sol e Lua</button><button type="button" class="song" data-song="1">Botas Verde de Neon</button><button type="button" class="song" data-song="2">Gato Cerveja</button><input type="range" id="progress" value="0" aria-label="Progresso da música"></div>
+<div class="bar"><button id="play" aria-label="Tocar ou pausar">▶</button><button id="more" aria-expanded="false">🎵 <span id="song-name">Sol e Lua</span></button></div></div>
+<script src="cartas.js"></script><script src="script.js"></script><script src="extras.js"></script><script src="galeria-config.js"></script><script src="galeria-abas.js"></script>
+</body></html>
