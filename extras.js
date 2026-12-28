@@ -6,9 +6,9 @@ const MOTIVOS = [
   'Porque você faz um dia comum virar lembrança.',
   'Porque eu quero te contar tudo primeiro.',
   'Porque olhando para o futuro, eu procuro você nele.',
-  'Porque é você. E isso já explica tudo.'
-  'Porque você é a primeira pessoa que eu penso quando acordo.'
-  'Porque com você eu me sinto muito melhor e confortavel.'
+  'Porque é você. E isso já explica tudo.',
+  'Porque você é a primeira pessoa que eu penso quando acordo.',
+  'Porque com você eu me sinto muito melhor e confortavel.',
   'Porque seu olhar e sorriso são tão lindos.'
 ];
 
