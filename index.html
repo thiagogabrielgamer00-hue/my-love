@@ -1,226 +1,233 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8">
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nós dois ❤️</title>
 <link rel="icon" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4"></head><body class="dark">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="dark">
+
 <div class="hearts" aria-hidden="true"></div>
-<nav><a href="#contador">Nós</a><a href="#cartas">Cartas</a><a href="#jogo">Jogo</a><a href="#lembrancas">Fotos</a><a href="#historia">História</a><button id="theme" aria-label="Alternar sol e lua">🌙</button></nav>
-<header class="hero"><div><h1>Nós dois</h1><p>Um lugar para guardar nossas lembranças, fotos e tudo o que eu quero te dizer.</p><a class="btn" href="#cartas">Abrir minhas cartas 💌</a></div>
-<figure><img src="fotos/foto11.jpg" alt="Nós dois juntos"><figcaption>minha princesa</figcaption></figure></header>
-<section id="contador"><h2>Juntos há</h2><div class="counter"><div><b id="years">0</b><small>anos</small></div><div><b id="months">0</b><small>meses</small></div><div><b id="days">0</b><small>dias</small></div><div><b id="hours">0</b><small>horas</small></div><div><b id="minutes">0</b><small>min</small></div><div><b id="seconds">0</b><small>seg</small></div></div><p>desde 12 de abril de 2026, quando nos conhecemos</p></section>
-<section id="motivos"><h2>Por que eu te amo</h2><p class="reason hand" aria-live="polite">Não cabe em palavras, mas eu tento.</p><button class="btn" id="reason-btn">Me conta um motivo</button><p id="next-date"></p></section>
-<section id="cartas"><h2>Cartas de amor</h2><p>Toque no envelope que combina com o seu momento.</p><div id="letters"></div></section>
-<section id="jogo"><h2>Pegue meu coração</h2><p>Toque nos corações antes que caiam. Os dourados valem 3. Faça 20 pontos para ganhar um segredo.</p>
-<p id="score" aria-live="polite">30 s, 0 pontos</p><div id="field"><button class="btn" id="start">Jogar</button></div></section>
+
+<nav>
+  <a href="#contador">Nós</a>
+  <a href="#cartas">Cartas</a>
+  <a href="#jogo">Jogo</a>
+  <a href="#lembrancas">Fotos</a>
+  <a href="#historia">História</a>
+  <button id="theme" aria-label="Alternar sol e lua">🌙</button>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Nós dois</h1>
+    <p>Um lugar para guardar nossas lembranças, fotos e tudo o que eu quero te dizer.</p>
+    <a class="btn" href="#cartas">Abrir minhas cartas 💌</a>
+  </div>
+  <figure>
+    <img src="fotos/foto11.jpg" alt="Nós dois juntos">
+    <figcaption>minha princesa</figcaption>
+  </figure>
+</header>
+
+<section id="contador">
+  <h2>Juntos há</h2>
+  <div class="counter">
+    <div><b id="years">0</b><small>anos</small></div>
+    <div><b id="months">0</b><small>meses</small></div>
+    <div><b id="days">0</b><small>dias</small></div>
+    <div><b id="hours">0</b><small>horas</small></div>
+    <div><b id="minutes">0</b><small>min</small></div>
+    <div><b id="seconds">0</b><small>seg</small></div>
+  </div>
+  <p>desde 12 de abril de 2026, quando nos conhecemos</p>
+</section>
+
+<section id="motivos">
+  <h2>Por que eu te amo</h2>
+  <p class="reason hand" aria-live="polite">Não cabe em palavras, mas eu tento.</p>
+  <button class="btn" id="reason-btn" type="button">Me conta um motivo</button>
+  <p id="next-date"></p>
+</section>
+
+<section id="cartas">
+  <h2>Cartas de amor</h2>
+  <p>Toque no envelope que combina com o seu momento.</p>
+  <div id="letters"></div>
+</section>
+
+<section id="jogo">
+  <h2>Pegue meu coração</h2>
+  <p>Toque nos corações antes que caiam. Os dourados valem 3. Faça 20 pontos para ganhar um segredo.</p>
+  <p id="score" aria-live="polite">30 s, 0 pontos</p>
+  <div id="field">
+    <button class="btn" id="start">Jogar</button>
+  </div>
+</section>
+
 <!-- GALERIA COM ABAS NA PRÓPRIA PÁGINA -->
-    <section class="section gallery-section" id="lembrancas">
-        <p class="section-subtitle">NOSSAS LEMBRANÇAS</p>
-        <h2>Fotos &amp; Vídeos ❤️</h2>
-        <p class="section-description">Todos os nossos momentos especiais em um só lugar.</p>
+<section class="section gallery-section" id="lembrancas">
+  <p class="section-subtitle">NOSSAS LEMBRANÇAS</p>
+  <h2>Fotos &amp; Vídeos ❤️</h2>
+  <p class="section-description">Todos os nossos momentos especiais em um só lugar.</p>
 
-        <div class="gallery-tabs" role="tablist" aria-label="Escolher álbum">
-            <button type="button" class="gallery-tab active" id="tab-fotos" role="tab" aria-selected="true" aria-controls="galeria-painel" data-type="fotos"><span class="tab-symbol" aria-hidden="true">📸</span><span class="tab-name">Fotos</span></button>
-            <button type="button" class="gallery-tab" id="tab-videos" role="tab" aria-selected="false" aria-controls="galeria-painel" data-type="videos"><span class="tab-symbol" aria-hidden="true">🎬</span><span class="tab-name">Vídeos</span></button>
-        </div>
-        <div id="galeria-painel" role="tabpanel" aria-labelledby="tab-fotos">
-            <div class="album-toolbar">
-                <p id="album-status" aria-live="polite"></p>
-            </div>
-            <div id="album-grid" class="album-grid gallery"></div>
-            <div class="album-pages">
-                <button type="button" id="album-prev">← Anterior</button>
-                <span id="album-page" aria-live="polite"></span>
-                <button type="button" id="album-next">Próxima →</button>
-            </div>
-        </div>
-    </section>
+  <div class="gallery-tabs" role="tablist" aria-label="Escolher álbum">
+    <button type="button" class="gallery-tab active" id="tab-fotos" role="tab" aria-selected="true" aria-controls="galeria-painel" data-type="fotos">
+      <span class="tab-symbol" aria-hidden="true">📸</span>
+      <span class="tab-name">Fotos</span>
+    </button>
+    <button type="button" class="gallery-tab" id="tab-videos" role="tab" aria-selected="false" aria-controls="galeria-painel" data-type="videos">
+      <span class="tab-symbol" aria-hidden="true">🎬</span>
+      <span class="tab-name">Vídeos</span>
+    </button>
+  </div>
 
-    <!-- LINHA DO TEMPO -->
+  <div id="galeria-painel" role="tabpanel" aria-labelledby="tab-fotos">
+    <div class="album-toolbar">
+      <p id="album-status" aria-live="polite"></p>
+    </div>
+    <div id="album-grid" class="album-grid gallery"></div>
+    <div class="album-pages">
+      <button type="button" id="album-prev">← Anterior</button>
+      <span id="album-page" aria-live="polite"></span>
+      <button type="button" id="album-next">Próxima →</button>
+    </div>
+  </div>
+</section>
 
-    <section id="historia" class="section timeline-section">
+<!-- LINHA DO TEMPO -->
+<section id="historia" class="section timeline-section">
+  <p class="section-subtitle">NOSSA HISTÓRIA</p>
+  <h2>Momentos importantes</h2>
 
-        <p class="section-subtitle">
-            NOSSA HISTÓRIA
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot">❤️</div>
+      <div class="timeline-card">
+        <span class="timeline-date">12/04/2026</span>
+        <h3>O começo de tudo</h3>
+        <p>O dia em que nossas vidas se cruzaram.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">✨</div>
+      <div class="timeline-card">
+        <span class="timeline-date">17/04/2026</span>
+        <h3>Quando tudo começou</h3>
+        <p>Esse foi o dia que começamos a conversar.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">💕</div>
+      <div class="timeline-card">
+        <span class="timeline-date">16/08/2026</span>
+        <h3>Mais um momento inesquecível</h3>
+        <p>Foi o dia em que me chamaram pra sua casa.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot">💖</div>
+      <div class="timeline-card">
+        <span class="timeline-date">Hoje</span>
+        <h3>Nossa história continua...</h3>
+        <p>
+          E ainda temos muitos momentos para viver juntos.
+          É estranho pensar que demoramos 4 meses pra oficializar
+          o namoro, mas também é incrível. Eu não poderia estar
+          mais feliz do que estou agora. Eu te amo muito.
         </p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <h2>
-            Momentos importantes
-        </h2>
+<!-- MENSAGEM -->
+<section class="message-section">
+  <div class="message-card">
+    <div class="message-icon">💌</div>
+    <p class="section-subtitle">UMA MENSAGEM PARA VOCÊ</p>
+    <h2>Para a pessoa que faz meus dias melhores</h2>
 
+    <div class="message-text">
+      <p>
+        Eu queria que este pequeno site pudesse guardar tudo aquilo
+        que sinto e sempre vou atualizar com fotos nossas e vídeos novos.
+      </p>
+      <p>
+        Obrigado por cada conversa, cada risada e cada momento,
+        e por todos os outros que virão.
+      </p>
+      <p>
+        Espero que possamos continuar criando novas lembranças juntos.
+      </p>
+      <p class="final-message">
+        Que a nossa história ainda tenha muitos capítulos. ❤️
+      </p>
+    </div>
 
-        <div class="timeline">
+    <div class="signature">
+      Com carinho,<br>
+      <span>Seu amor ❤️</span>
+    </div>
+  </div>
+</section>
 
+<footer>
+  <p>Feito com amor para nós dois.</p>
+  <p class="hand">Eu te amo, minha princesa ❤️</p>
+</footer>
 
-            <div class="timeline-item">
+<dialog id="intro">
+  <h3>Ei, minha princesa</h3>
+  <p>Fiz uma coisa para você.</p>
+  <button class="btn" id="enter">Abrir com música 💌</button>
+</dialog>
 
-                <div class="timeline-dot">
-                    ❤️
-                </div>
+<dialog id="letter">
+  <article>
+    <h3></h3>
+    <div></div>
+    <p class="sign">Com todo o meu amor,<br>seu amor ❤️</p>
+  </article>
+  <form method="dialog">
+    <button class="btn">Guardar a carta</button>
+  </form>
+</dialog>
 
-                <div class="timeline-card">
+<dialog id="image-modal">
+  <img id="modal-image" alt="">
+  <button class="btn" id="back">‹ Anterior</button>
+  <button class="btn" id="fwd">Próxima ›</button>
+  <form method="dialog">
+    <button>Fechar</button>
+  </form>
+</dialog>
 
-                    <span class="timeline-date">
-                        12/04/2026
-                    </span>
+<div id="player">
+  <div id="panel" hidden>
+    <button type="button" class="song" data-song="0">Sol e Lua</button>
+    <button type="button" class="song" data-song="1">Botas Verde de Neon</button>
+    <button type="button" class="song" data-song="2">Gato Cerveja</button>
+    <input type="range" id="progress" value="0" aria-label="Progresso da música">
+  </div>
+  <div class="bar">
+    <button id="play" aria-label="Tocar ou pausar">▶</button>
+    <button id="more" aria-expanded="false">🎵 <span id="song-name">Sol e Lua</span></button>
+  </div>
+</div>
 
-                    <h3>
-                        O começo de tudo
-                    </h3>
+<script src="cartas.js?v=2"></script>
+<script src="script.js?v=2"></script>
+<script src="extras.js?v=3"></script>
+<script src="jogo.js?v=2"></script>
+<script src="galeria-config.js?v=2"></script>
+<script src="galeria-abas.js?v=2"></script>
 
-                    <p>
-                        O dia em que nossas vidas se cruzaram.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="timeline-item">
-
-                <div class="timeline-dot">
-                    ✨
-                </div>
-
-                <div class="timeline-card">
-
-                    <span class="timeline-date">
-                        17/04/2026
-                    </span>
-
-                    <h3>
-                        Quando tudo começou
-                    </h3>
-
-                    <p>
-                        Esse foi o dia que começamos a conversar.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="timeline-item">
-
-                <div class="timeline-dot">
-                    💕
-                </div>
-
-                <div class="timeline-card">
-
-                    <span class="timeline-date">
-                        16/08/2026
-                    </span>
-
-                    <h3>
-                        Mais um momento inesquecível
-                    </h3>
-
-                    <p>
-                        Foi o dia em que me chamaram pra sua casa.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="timeline-item">
-
-                <div class="timeline-dot">
-                    💖
-                </div>
-
-                <div class="timeline-card">
-
-                    <span class="timeline-date">
-                        Hoje
-                    </span>
-
-                    <h3>
-                        Nossa história continua...
-                    </h3>
-
-                    <p>
-                        E ainda temos muitos momentos para viver juntos.
-                        É estranho pensar que demoramos 4 meses pra oficializar
-                        o namoro, mas também é incrível. Eu não poderia estar
-                        mais feliz do que estou agora. Eu te amo muito.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- MENSAGEM -->
-
-    <section class="message-section">
-
-        <div class="message-card">
-
-            <div class="message-icon">
-                💌
-            </div>
-
-            <p class="section-subtitle">
-                UMA MENSAGEM PARA VOCÊ
-            </p>
-
-            <h2>
-                Para a pessoa que faz meus dias melhores
-            </h2>
-
-            <div class="message-text">
-
-                <p>
-                    Eu queria que este pequeno site pudesse guardar tudo aquilo
-                    que sinto e sempre vou atualizar com fotos nossas e vídeos novos.
-                </p>
-
-                <p>
-                    Obrigado por cada conversa, cada risada e cada momento,
-                    e por todos os outros que virão.
-                </p>
-
-                <p>
-                    Espero que possamos continuar criando novas lembranças juntos.
-                </p>
-
-                <p class="final-message">
-                    Que a nossa história ainda tenha muitos capítulos. ❤️
-                </p>
-
-            </div>
-
-            <div class="signature">
-
-                Com carinho,<br>
-
-                <span>
-                    Seu amor ❤️
-                </span>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    
-<footer><p>Feito com amor para nós dois.</p><p class="hand">Eu te amo, minha princesa ❤️</p></footer>
-<dialog id="intro"><h3>Ei, minha princesa</h3><p>Fiz uma coisa para você.</p><button class="btn" id="enter">Abrir com música 💌</button></dialog>
-<dialog id="letter"><article><h3></h3><div></div><p class="sign">Com todo o meu amor,<br>seu amor ❤️</p></article><form method="dialog"><button class="btn">Guardar a carta</button></form></dialog>
-<dialog id="image-modal"><img id="modal-image" alt=""><button class="btn" id="back">‹ Anterior</button> <button class="btn" id="fwd">Próxima ›</button><form method="dialog"><button>Fechar</button></form></dialog>
-<div id="player"><div id="panel" hidden><button type="button" class="song" data-song="0">Sol e Lua</button><button type="button" class="song" data-song="1">Botas Verde de Neon</button><button type="button" class="song" data-song="2">Gato Cerveja</button><input type="range" id="progress" value="0" aria-label="Progresso da música"></div>
-<div class="bar"><button id="play" aria-label="Tocar ou pausar">▶</button><button id="more" aria-expanded="false">🎵 <span id="song-name">Sol e Lua</span></button></div></div>
-<script src="cartas.js"></script><script src="script.js"></script><script src="extras.js"></script><script src="jogo.js"></script><script src="galeria-config.js"></script><script src="galeria-abas.js"></script>
-</body></html>
+</body>
+</html>
