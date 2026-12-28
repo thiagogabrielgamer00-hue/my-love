@@ -268,7 +268,10 @@
  const prev=document.getElementById('dy-prev'), next=document.getElementById('dy-next'), count=document.getElementById('dy-count');
  let index=0,busy=false,oldY=0,touchX=0;
  const page=(eyebrow,title,body,extra='')=>`<div class="dy-page-inner"><span class="dy-eyebrow">${eyebrow}</span>${extra}<h3>${title}</h3>${body}</div>`;
- const photo='<div class="dy-photo-frame">Sua foto especial entra aqui ♡</div>';
+const photo=`
+<div class="dy-photo-frame">
+  <img src="fotos/foto1.jpg" alt="Nossa foto">
+</div>`;
  const spreads=[
   [
    `<div class="dy-page-inner"><span class="dy-eyebrow">UM PRESENTE FEITO COM AMOR</span><div class="dy-celestial">☼　☾</div><h3>Sol &amp; Lua</h3><p>Entre o sol e a lua, existe a nossa história.</p><span class="dy-cover-small">PARA NÓS DOIS ♡</span></div>`,
