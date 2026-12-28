@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nós dois ❤️</title>
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<style id="dear-you-album-css">
+#dear-you-launch{display:flex;align-items:center;gap:12px;margin:38px auto 48px;padding:15px 28px;border:1px solid #c9aa68;border-radius:999px;background:#111b36;color:#f7edda;font:600 15px Georgia,serif;cursor:pointer;box-shadow:0 8px 28px #0003;transition:transform .25s,box-shadow .25s}
+#dear-you-launch:hover{transform:translateY(-3px);box-shadow:0 13px 32px #0005}
+#dear-you-overlay{--dy-gold:#c9aa68;--dy-paper:#f4eddf;position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:22px 18px 18px;box-sizing:border-box;overflow:auto;background:radial-gradient(ellipse at 50% 35%,#29395c 0%,#111a33 60%,#080d1b 100%);color:#f7edda}
+#dear-you-overlay.is-open{display:flex;animation:dyAppear .35s ease both}
+@keyframes dyAppear{from{opacity:0}to{opacity:1}}
+#dear-you-overlay:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#f3dfaa 1px,transparent 1px),radial-gradient(#f3dfaa 1px,transparent 1px);background-size:97px 97px,151px 151px;background-position:12px 8px,55px 69px}
+#dy-close{position:absolute;z-index:20;right:22px;top:18px;width:42px;height:42px;border:1px solid var(--dy-gold);border-radius:50%;background:#101a35;color:#f7edda;font-size:20px;cursor:pointer}
+.dy-heading{position:relative;z-index:1;text-align:center;margin:0 0 18px}.dy-heading small{font:10px Arial,sans-serif;letter-spacing:3px;color:#ddc581}.dy-heading h2{font:italic clamp(34px,5vw,48px) Georgia,serif;color:#f7ebcf;margin:7px 0}.dy-heading p{font:italic 14px Georgia,serif;color:#d9d0c1;margin:0}
+.dy-stage{position:relative;z-index:1;width:min(940px,94vw);height:min(570px,64vh);min-height:390px;perspective:2200px;filter:drop-shadow(0 24px 28px #0009)}
+.dy-spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #b89b60;border-radius:8px 13px 13px 8px;background:#eee3ce;box-shadow:inset 0 0 0 7px #fff2,inset 0 0 32px #4c3b2528}
+.dy-spread:after{content:"";position:absolute;z-index:2;left:50%;top:0;bottom:0;width:24px;transform:translateX(-50%);background:linear-gradient(90deg,#604a2d28,#fff9 45%,#604a2d28);pointer-events:none}
+.dy-page{position:relative;box-sizing:border-box;min-width:0;overflow:hidden;padding:clamp(22px,4vw,48px);color:#574a37;font-family:Georgia,serif;background:linear-gradient(90deg,#e7dcc7,#f8f1e3 13%,#f6efdf 88%,#e6dbc5)}
+.dy-page.left{box-shadow:inset -15px 0 22px #66502a12}.dy-page.right{box-shadow:inset 15px 0 22px #66502a12}.dy-page:before{content:"";position:absolute;inset:14px;border:1px solid #b9a47a70;pointer-events:none}
+.dy-page-inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dy-eyebrow{font:10px Arial,sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#a48751}.dy-page h3{font:italic clamp(23px,3vw,34px) Georgia,serif;color:#57452f;margin:13px 0}.dy-page p{font:clamp(12px,1.5vw,15px)/1.8 Georgia,serif;color:#665640;max-width:390px;margin:6px auto}.dy-ornament{font-size:48px;color:#b39453;letter-spacing:8px;margin:8px 0}.dy-page-no{position:absolute;bottom:23px;font:11px Georgia,serif;color:#a18a63}.dy-page.left .dy-page-no{left:28px}.dy-page.right .dy-page-no{right:28px}
+.dy-cover{background:radial-gradient(ellipse at 50% 38%,#2c3e65,#111c38 73%,#080f22);color:#f5e7c6}.dy-cover:before{border:1px solid #c9aa68;inset:16px;box-shadow:inset 0 0 0 5px #c9aa681c}.dy-cover .dy-eyebrow,.dy-cover h3,.dy-cover p,.dy-cover .dy-cover-small{color:#f0dfb5}.dy-cover h3{font-size:clamp(34px,5vw,56px)}.dy-cover .dy-cover-small{margin-top:24px;font:10px Arial,sans-serif;letter-spacing:2px}.dy-celestial{font-size:clamp(48px,7vw,78px);line-height:1.1;color:#dfc27a}.dy-photo-frame{width:min(78%,320px);height:clamp(95px,20vh,180px);margin:15px auto 0;border:1px solid #b99b60;background:linear-gradient(135deg,#e8dec9,#faf4e8);display:grid;place-items:center;color:#a18a63;font:italic 12px Georgia,serif;padding:8px;box-sizing:border-box}
+.dy-flip-leaf{position:absolute;z-index:5;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;display:none;pointer-events:none}.dy-flip-leaf.active{display:block}.dy-flip-leaf.forward{animation:dyFlipForward .82s cubic-bezier(.22,.72,.18,1) forwards}.dy-flip-leaf.backward{left:0;transform-origin:right center;animation:dyFlipBackward .82s cubic-bezier(.22,.72,.18,1) forwards}
+.dy-flip-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:clamp(20px,3vw,42px);backface-visibility:hidden;border:1px solid #c1ac82;background:linear-gradient(90deg,#f8f1e3,#e8ddc8);color:#574a37;box-shadow:inset 0 0 24px #59482b13}.dy-flip-face.back{transform:rotateY(180deg);background:linear-gradient(90deg,#e8ddc8,#f8f1e3)}.dy-flip-face .dy-page-inner{width:100%}.dy-flip-face.back .dy-page-inner{transform:rotate(180deg)}
+@keyframes dyFlipForward{0%{transform:rotateY(0);filter:brightness(1)}45%{filter:brightness(.82)}100%{transform:rotateY(-180deg);filter:brightness(1)}}@keyframes dyFlipBackward{0%{transform:rotateY(0)}45%{filter:brightness(.82)}100%{transform:rotateY(180deg);filter:brightness(1)}}
+.dy-controls{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}.dy-controls button{border:1px solid var(--dy-gold);border-radius:24px;background:#172442;color:#f7edda;padding:10px 18px;cursor:pointer;font:13px Georgia,serif}.dy-controls button:disabled{opacity:.35;cursor:not-allowed}.dy-controls span{min-width:110px;text-align:center;color:#e2c987;font:10px Arial,sans-serif;letter-spacing:1.5px}.dy-hint{position:relative;z-index:1;margin:10px 0 0;color:#c9c1b4;font:10px Arial,sans-serif;text-align:center}
+@media(max-width:650px){#dear-you-overlay{padding:65px 8px 14px}.dy-heading{margin-bottom:14px}.dy-stage{width:96vw;height:62vh;min-height:410px}.dy-page{padding:22px 14px}.dy-page p{font-size:11px;line-height:1.65}.dy-page h3{font-size:21px}.dy-page:before{inset:8px}.dy-photo-frame{width:90%;height:95px;font-size:10px}.dy-controls{gap:8px}.dy-controls button{padding:9px 12px;font-size:11px}.dy-controls span{min-width:76px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.dy-flip-leaf.forward,.dy-flip-leaf.backward{animation-duration:.01ms}}
+</style>
+
+</head><body class="dark">
+<div class="hearts" aria-hidden="true"></div>
+<nav><a href="#contador">Nós</a><a href="#cartas">Cartas</a><a href="#jogo">Jogo</a><a href="#lembrancas">Fotos</a><a href="#historia">História</a><button id="theme" aria-label="Alternar sol e lua">🌙</button></nav>
+<header class="hero"><div><h1>Nós dois</h1><p>Um lugar para guardar nossas lembranças, fotos e tudo o que eu quero te dizer.</p><a class="btn" href="#cartas">Abrir minhas cartas 💌</a></div>
+<figure><img src="fotos/foto11.jpg" alt="Nós dois juntos"><figcaption>minha princesa</figcaption></figure></header>
+<section id="contador"><h2>Juntos há</h2><div class="counter"><div><b id="years">0</b><small>anos</small></div><div><b id="months">0</b><small>meses</small></div><div><b id="days">0</b><small>dias</small></div><div><b id="hours">0</b><small>horas</small></div><div><b id="minutes">0</b><small>min</small></div><div><b id="seconds">0</b><small>seg</small></div></div><p>desde 12 de abril de 2026, quando nos conhecemos</p></section>
+<section id="motivos"><h2>Por que eu te amo</h2><p class="reason hand" aria-live="polite">Não cabe em palavras, mas eu tento.</p><button class="btn" id="reason-btn">Me conta um motivo</button><p id="next-date"></p></section>
+<section id="cartas"><h2>Cartas de amor</h2><p>Toque no envelope que combina com o seu momento.</p><div id="letters"></div></section>
+<section id="jogo"><h2>Pegue meu coração</h2><p>Toque nos corações antes que caiam. Os dourados valem 3. Faça 20 pontos para ganhar um segredo.</p>
+<p id="score" aria-live="polite">30 s, 0 pontos</p><div id="field"><button class="btn" id="start">Jogar</button></div></section>
+<!-- GALERIA COM ABAS NA PRÓPRIA PÁGINA -->
+    <section class="section gallery-section" id="lembrancas">
+        <p class="section-subtitle">NOSSAS LEMBRANÇAS</p>
+        <h2>Fotos &amp; Vídeos ❤️</h2>
+        <p class="section-description">Todos os nossos momentos especiais em um só lugar.</p>
+
+        <div class="gallery-tabs" role="tablist" aria-label="Escolher álbum">
+            <button type="button" class="gallery-tab active" id="tab-fotos" role="tab" aria-selected="true" aria-controls="galeria-painel" data-type="fotos"><span class="tab-symbol" aria-hidden="true">📸</span><span class="tab-name">Fotos</span></button>
+            <button type="button" class="gallery-tab" id="tab-videos" role="tab" aria-selected="false" aria-controls="galeria-painel" data-type="videos"><span class="tab-symbol" aria-hidden="true">🎬</span><span class="tab-name">Vídeos</span></button>
+        </div>
+        <div id="galeria-painel" role="tabpanel" aria-labelledby="tab-fotos">
+            <div class="album-toolbar">
+                <p id="album-status" aria-live="polite"></p>
+            </div>
+            <div id="album-grid" class="album-grid gallery"></div>
+            <div class="album-pages">
+                <button type="button" id="album-prev">← Anterior</button>
+                <span id="album-page" aria-live="polite"></span>
+                <button type="button" id="album-next">Próxima →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINHA DO TEMPO -->
+
+    <section id="historia" class="section timeline-section">
+
+        <p class="section-subtitle">
+            NOSSA HISTÓRIA
+        </p>
+
+        <h2>
+            Momentos importantes
+        </h2>
+
+
+        <div class="timeline">
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot">
+                    ❤️
+                </div>
+
+                <div class="timeline-card">
+
+                    <span class="timeline-date">
+                        12/04/2026
+                    </span>
+
+                    <h3>
+                        O começo de tudo
+                    </h3>
+
+                    <p>
+                        O dia em que nossas vidas se cruzaram.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot">
+                    ✨
+                </div>
+
+                <div class="timeline-card">
+
+                    <span class="timeline-date">
+                        17/04/2026
+                    </span>
+
+                    <h3>
+                        Quando tudo começou
+                    </h3>
+
+                    <p>
+                        Esse foi o dia que começamos a conversar.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot">
+                    💕
+                </div>
+
+                <div class="timeline-card">
+
+                    <span class="timeline-date">
+                        16/08/2026
+                    </span>
+
+                    <h3>
+                        Mais um momento inesquecível
+                    </h3>
+
+                    <p>
+                        Foi o dia em que me chamaram pra sua casa.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot">
+                    💖
+                </div>
+
+                <div class="timeline-card">
+
+                    <span class="timeline-date">
+                        Hoje
+                    </span>
+
+                    <h3>
+                        Nossa história continua...
+                    </h3>
+
+                    <p>
+                        E ainda temos muitos momentos para viver juntos.
+                        É estranho pensar que demoramos 4 meses pra oficializar
+                        o namoro, mas também é incrível. Eu não poderia estar
+                        mais feliz do que estou agora. Eu te amo muito.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MENSAGEM -->
+
+    <section class="message-section">
+
+        <div class="message-card">
+
+            <div class="message-icon">
+                💌
+            </div>
+
+            <p class="section-subtitle">
+                UMA MENSAGEM PARA VOCÊ
+            </p>
+
+            <h2>
+                Para a pessoa que faz meus dias melhores
+            </h2>
+
+            <div class="message-text">
+
+                <p>
+                    Eu queria que este pequeno site pudesse guardar tudo aquilo
+                    que sinto e sempre vou atualizar com fotos nossas e vídeos novos.
+                </p>
+
+                <p>
+                    Obrigado por cada conversa, cada risada e cada momento,
+                    e por todos os outros que virão.
+                </p>
+
+                <p>
+                    Espero que possamos continuar criando novas lembranças juntos.
+                </p>
+
+                <p class="final-message">
+                    Que a nossa história ainda tenha muitos capítulos. ❤️
+                </p>
+
+            </div>
+
+            <div class="signature">
+
+                Com carinho,<br>
+
+                <span>
+                    Seu amor ❤️
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+<footer><p>Feito com amor para nós dois.</p><p class="hand">Eu te amo, minha princesa ❤️</p></footer>
+<dialog id="intro"><h3>Ei, minha princesa</h3><p>Fiz uma coisa para você.</p><button class="btn" id="enter">Abrir com música 💌</button></dialog>
+<dialog id="letter"><article><h3></h3><div></div><p class="sign">Com todo o meu amor,<br>seu amor ❤️</p></article><form method="dialog"><button class="btn">Guardar a carta</button></form></dialog>
+<dialog id="image-modal"><img id="modal-image" alt=""><button class="btn" id="back">‹ Anterior</button> <button class="btn" id="fwd">Próxima ›</button><form method="dialog"><button>Fechar</button></form></dialog>
+<div id="player"><div id="panel" hidden><button type="button" class="song" data-song="0">Sol e Lua</button><button type="button" class="song" data-song="1">Botas Verde de Neon</button><button type="button" class="song" data-song="2">Gato Cerveja</button><input type="range" id="progress" value="0" aria-label="Progresso da música"></div>
+<div class="bar"><button id="play" aria-label="Tocar ou pausar">▶</button><button id="more" aria-expanded="false">🎵 <span id="song-name">Sol e Lua</span></button></div></div>
+<script src="cartas.js"></script><script src="script.js"></script><script src="extras.js"></script><script src="jogo.js"></script><script src="galeria-config.js"></script><script src="galeria-abas.js"></script>
+
+<button id="dear-you-launch" type="button" aria-haspopup="dialog"><span aria-hidden="true">📖</span> Um álbum para você</button>
+<section id="dear-you-overlay" aria-hidden="true" aria-label="Álbum Dear You">
+  <button id="dy-close" type="button" aria-label="Fechar álbum">×</button>
+  <header class="dy-heading"><small>UM PRESENTE FEITO COM AMOR</small><h2>Dear You</h2><p>Entre o sol e a lua, existe a nossa história.</p></header>
+  <div class="dy-stage" id="dy-stage">
+    <div class="dy-spread" id="dy-spread"></div>
+    <div class="dy-flip-leaf" id="dy-flip-leaf"><div class="dy-flip-face front" id="dy-flip-front"></div><div class="dy-flip-face back" id="dy-flip-back"></div></div>
+  </div>
+  <nav class="dy-controls" aria-label="Navegação do álbum"><button id="dy-prev" type="button" disabled>← Anterior</button><span id="dy-count">CAPA</span><button id="dy-next" type="button">Abrir álbum →</button></nav>
+  <p class="dy-hint">Use os botões, as setas do teclado ou deslize para virar as páginas.</p>
+</section>
+<script id="dear-you-album-js">
+(()=>{
+ const overlay=document.getElementById('dear-you-overlay'), opener=document.getElementById('dear-you-launch'), closer=document.getElementById('dy-close');
+ const spread=document.getElementById('dy-spread'), leaf=document.getElementById('dy-flip-leaf'), front=document.getElementById('dy-flip-front'), back=document.getElementById('dy-flip-back');
+ const prev=document.getElementById('dy-prev'), next=document.getElementById('dy-next'), count=document.getElementById('dy-count');
+ let index=0,busy=false,oldY=0,touchX=0;
+ const page=(eyebrow,title,body,extra='')=>`<div class="dy-page-inner"><span class="dy-eyebrow">${eyebrow}</span>${extra}<h3>${title}</h3>${body}</div>`;
+ const photo='<div class="dy-photo-frame">Sua foto especial entra aqui ♡</div>';
+ const spreads=[
+  [
+   `<div class="dy-page-inner"><span class="dy-eyebrow">UM PRESENTE FEITO COM AMOR</span><div class="dy-celestial">☼　☾</div><h3>Sol &amp; Lua</h3><p>Entre o sol e a lua, existe a nossa história.</p><span class="dy-cover-small">PARA NÓS DOIS ♡</span></div>`,
+   `<div class="dy-page-inner"><span class="dy-eyebrow">ABRA QUANDO QUISER</span><div class="dy-celestial">✧</div><h3>Dear You</h3><p>Um álbum para guardar os nossos dias, os pequenos detalhes e tudo aquilo que ainda vamos viver.</p><span class="dy-cover-small">NOSSA HISTÓRIA • 2026</span></div>`
+  ],
+  [
+   page('CAPÍTULO I','Onde tudo começou','<p>De todas as coincidências que poderiam acontecer, a minha favorita foi encontrar você.</p><p>Às vezes, penso em como um encontro pode mudar tanta coisa. Desde que você chegou, até os dias comuns ganharam um brilho diferente.</p>'),
+   page('UMA LEMBRANÇA','O começo de nós','<p>Tem momentos que merecem ficar guardados para sempre. Este é um espaço para uma das nossas primeiras lembranças favoritas.</p>',photo)
+  ],
+  [
+   page('CAPÍTULO II','Meu lugar favorito','<p>Não é um lugar no mapa. É qualquer lugar onde eu possa estar com você.</p><p>Seu abraço, sua voz e seu jeito de sorrir são pequenos universos nos quais eu sempre quero ficar.</p>'),
+   page('NOSSO CANTINHO','Pequenos grandes momentos','<p>As melhores lembranças nem sempre são grandes acontecimentos. Às vezes, são só nós dois sendo nós dois.</p>',photo)
+  ],
+  [
+   page('CAPÍTULO III','Se eu pudesse pedir','<p>Eu não pediria uma história perfeita. Pediria mais momentos com você: os dias felizes, os difíceis, as risadas inesperadas e todos os recomeços.</p>'),
+   page('UM SIMPLES DESEJO','Que venham muitos outros','<p>Quero continuar escolhendo você, em cada fase e em cada estação. Que a gente nunca perca a vontade de descobrir novas páginas juntos.</p>','<div class="dy-ornament">✧ ♡ ✧</div>')
+  ],
+  [
+   page('UMA CARTA','Quando sentir saudade','<p>Se algum dia a saudade apertar, volta aqui. Lembra que existe alguém que é muito feliz por ter você na vida.</p><p>Mesmo nos dias corridos, meu carinho continua aqui.</p>','<div class="dy-ornament">✉</div>'),
+   page('FIM — POR ENQUANTO','Até a próxima página…','<p>Eu te amo. Hoje, amanhã e em todos os nossos amanhãs.</p>','<div class="dy-celestial">☼　☾</div>')
+  ]
+ ];
+ const total=spreads.length;
+ function inner(html){return `<div class="dy-page-inner">${html}</div>`}
+ function render(){const pair=spreads[index];spread.innerHTML=pair.map((html,i)=>`<article class="dy-page ${i===0?'left':'right'}">${html}<span class="dy-page-no">${String(index*2+i+1).padStart(2,'0')}</span></article>`).join('');prev.disabled=index===0;next.disabled=index===total-1;count.textContent=index===0?'CAPA':index===total-1?'ÚLTIMA ABERTURA':`ABERTURA ${index+1} / ${total}`;next.textContent=index===total-1?'Fim':'Próxima →';}
+ function turn(dir){if(busy)return;const target=index+dir;if(target<0||target>=total)return;busy=true;const current=spreads[index],upcoming=spreads[target];front.innerHTML=dir>0?current[1]:current[0];back.innerHTML=dir>0?upcoming[0]:upcoming[1];leaf.className='dy-flip-leaf';leaf.style.left=dir>0?'50%':'0';leaf.style.transformOrigin=dir>0?'left center':'right center';leaf.style.transform='rotateY(0deg)';void leaf.offsetWidth;leaf.classList.add('active',dir>0?'forward':'backward');window.setTimeout(()=>{index=target;render();leaf.className='dy-flip-leaf';leaf.style.left='50%';leaf.style.transform='';busy=false;},850);}
+ function openBook(){oldY=window.scrollY;overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';index=0;render();closer.focus();}
+ function closeBook(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';window.scrollTo({top:oldY,behavior:'instant'});opener.focus();}
+ opener.addEventListener('click',openBook);closer.addEventListener('click',closeBook);next.addEventListener('click',()=>turn(1));prev.addEventListener('click',()=>turn(-1));
+ document.addEventListener('keydown',e=>{if(!overlay.classList.contains('is-open'))return;if(e.key==='Escape')closeBook();if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);});
+ spread.addEventListener('click',e=>{const r=spread.getBoundingClientRect();if(e.clientX>r.left+r.width/2)turn(1);else turn(-1);});
+ const stage=document.getElementById('dy-stage');stage.addEventListener('touchstart',e=>touchX=e.changedTouches[0].screenX,{passive:true});stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>40)turn(dx<0?1:-1);},{passive:true});
+ render();
+})();
+</script>
+
+</body></html>
